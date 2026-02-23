@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Alert Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h1>Weather<span>Alert</span></h1>
+            </div>
+            <p>Real-time Predictor & Early Warning System</p>
+        </header>
+
+        <main>
+            <div class="search-section glass-panel">
+                <form id="search-form">
+                    <div class="search-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="location-input" placeholder="Enter city or coordinates..." required
+                            autocomplete="off">
+                        <button type="submit" id="search-btn">
+                            <span class="btn-text">Analyze</span>
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <div class="loader-spinner hidden"></div>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="dropdown-section">
+                    <div class="dropdown-divider"><span>OR BROWSE</span></div>
+                    <form id="dropdown-form" class="dropdown-group">
+                        <select id="state-select" class="glass-select">
+                            <option value="" disabled selected>Select Indian State</option>
+                        </select>
+                        <select id="city-select" class="glass-select" disabled>
+                            <option value="" disabled selected>Select City</option>
+                        </select>
+                        <button type="submit" id="dropdown-search-btn" class="secondary-btn" disabled>
+                            Go
+                        </button>
+                    </form>
+                </div>
+
+                <div id="error-message" class="error hidden"></div>
+            </div>
+
+            <div id="pinned-cities-section" class="pinned-cities-container hidden">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-thumbtack"></i> Pinned Locations</h2>
+                    <span id="next-refresh-time" class="refresh-indicator">Auto-refreshing...</span>
+                </div>
+                <div class="pinned-grid" id="pinned-grid">
+                    <!-- Cards will be injected by JS -->
+                </div>
+            </div>
+
+            <div id="results-dashboard" class="dashboard hidden">
+                <div class="main-status glass-panel" id="status-panel">
+                    <div class="status-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <h2 id="display-location">Location</h2>
+                            <span class="badge" id="threat-badge">Safe</span>
+                        </div>
+                        <button id="pin-btn" class="pin-action-btn" title="Pin this location">
+                            <i class="fa-solid fa-thumbtack"></i> Pin
+                        </button>
+                    </div>
+                    <div class="status-content">
+                        <div class="status-icon" id="status-icon">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div class="status-details">
+                            <h3 id="status-title">Normal Conditions</h3>
+                            <p id="status-desc">No significant weather anomalies or seismic activities detected in this
+                                region.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <i class="fa-solid fa-cloud-sun"></i>
+                            <h3>Weather</h3>
+                        </div>
+                        <div class="metric-body">
+                            <div class="metric-row"><span>Condition</span><strong id="w-condition">--</strong></div>
+                            <div class="metric-row"><span>Temperature</span><strong id="w-temp">-- °C</strong></div>
+                            <div class="metric-row"><span>Wind Speed</span><strong id="w-wind">-- km/h</strong></div>
+                            <div class="metric-row"><span>Humidity</span><strong id="w-humidity">-- %</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <i class="fa-solid fa-house-crack"></i>
+                            <h3>Seismic Activity</h3>
+                        </div>
+                        <div class="metric-body" id="seismic-list">
+                            <div class="no-data">Scanning regional lines...</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <i class="fa-solid fa-microchip"></i>
+                            <h3>AI Models</h3>
+                        </div>
+                        <div class="metric-body">
+                            <div class="metric-row"><span>Anomaly Detection</span><strong id="m-anomaly">--</strong>
+                            </div>
+                            <div class="metric-row"><span>Predicted Severity</span><strong id="m-severity">--</strong>
+                            </div>
+                            <div class="metric-row"><span>Data Confidence</span><strong>High</strong></div>
+                            <div class="metric-row"><span>Last Updated</span><strong id="m-time">Just now</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
